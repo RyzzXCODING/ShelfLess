@@ -1,0 +1,11 @@
+.gradle
+/build
+/run
+out
+*.log
+*.hprof
+*.iml
+*.iws
+.DS_Store
+.idea/
+*.iml

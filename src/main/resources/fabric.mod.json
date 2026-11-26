@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "shelf_less",
+  "version": "1.0.0",
+  "name": "ShelfLess",
+  "description": "Remove the bookshelf requirement from enchanting tables. Reach maximum vanilla enchanting power without placing any bookshelves.",
+  "authors": ["Alpoyy"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/shelf_less/textures/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.github.ryzzxcoding.shelfless.ShelfLessMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "mixins": [
+    "shelf_less.mixins.json"
+  ]
+}
