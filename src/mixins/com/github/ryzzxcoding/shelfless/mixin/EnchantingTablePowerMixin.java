@@ -5,15 +5,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import net.minecraft.block.EnchantingTableBlock;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.EnchantingTableBlock;
 
 /**
  * Mixin for {@link EnchantingTableBlock} that removes the bookshelf requirement
  * from enchanting tables.
  * <p>
- * {@link EnchantingTableBlock#canAccessPowerProvider} is the vanilla method that
+ * {@link EnchantingTableBlock#isValidBookShelf} is the vanilla method that
  * determines whether a position around an enchanting table contributes enchanting
  * power (a bookshelf). By forcing it to always report success, every candidate
  * position counts, so the table always reports the maximum vanilla
@@ -33,12 +33,12 @@ public class EnchantingTablePowerMixin {
      * actual bookshelf placement.
      */
     @Inject(
-        method = "canAccessPowerProvider",
+        method = "isValidBookShelf",
         at = @At("HEAD"),
         cancellable = true
     )
     private static void shelfless$alwaysProvideEnchantingPower(
-        World world,
+        Level world,
         BlockPos pos,
         BlockPos offset,
         CallbackInfoReturnable<Boolean> cir
